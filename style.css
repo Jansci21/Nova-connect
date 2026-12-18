@@ -85,9 +85,9 @@ dialog .nova-scrolling::-webkit-scrollbar-thumb, dialog.nova-scrolling::-webkit-
 .row.line.task,.row.line.tap,.tap[tabindex]{border-radius:10px}
 .task:focus,.task:focus-visible,.tap[tabindex]:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--focus-accent)}
 .tabs button{border-radius:8px 8px 4px 4px}
-button[data-a="close"],button[data-a="dismissUndo"],button.studio-close.nova-close{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:transparent;color:#aab7c9;outline:none;box-shadow:none}
-button[data-a="close"]:hover,button[data-a="dismissUndo"]:hover,button.studio-close.nova-close:hover{background:#343e4d;color:#e0ebfa}
-button[data-a="close"]:focus-visible,button[data-a="dismissUndo"]:focus-visible,button.studio-close.nova-close:focus-visible{background:#343e4d;box-shadow:inset 0 0 0 1px var(--focus-accent)}
+button[data-a="close"].nova-close,button[data-a="dismissUndo"],button.studio-close.nova-close{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:transparent;color:#aab7c9;outline:none;box-shadow:none}
+button[data-a="close"].nova-close:hover,button[data-a="dismissUndo"]:hover,button.studio-close.nova-close:hover{background:#343e4d;color:#e0ebfa}
+button[data-a="close"].nova-close:focus-visible,button[data-a="dismissUndo"]:focus-visible,button.studio-close.nova-close:focus-visible{background:#343e4d;box-shadow:inset 0 0 0 1px var(--focus-accent)}
 /* Clip the actual scroll surface to the dialog's rounded silhouette. */
 dialog[open]{overflow-x:hidden;overflow-y:auto;clip-path:inset(0 round 19px);scrollbar-gutter:stable;scrollbar-color:transparent transparent;scrollbar-width:thin}
 dialog.phone-editor[open]{clip-path:inset(0 round 20px 20px 0 0)}
@@ -96,3 +96,30 @@ dialog[open].nova-scrolling::-webkit-scrollbar-thumb{background:var(--scroll-thu
 dialog[open].nova-scrolling{scrollbar-color:var(--scroll-thumb) transparent}
 /* Chromium: keep native scrolling, draw a narrow thumb only during activity. */
 @supports selector(::-webkit-scrollbar){dialog[open],dialog[open].nova-scrolling{scrollbar-width:auto;scrollbar-color:auto}dialog[open]::-webkit-scrollbar{width:3px}dialog[open]::-webkit-scrollbar-track{margin-block:19px;background:transparent}}
+
+/* v0.5.7 shared action buttons and smoothly fading native scroll indicators */
+button.nova-cancel,button.nova-save{border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;padding:10px 15px;transition:background-color .18s,border-color .18s,color .18s;outline:none}
+button.nova-cancel{color:#a4b0c1!important}
+button.nova-save{color:#a9c3e6!important}
+button.nova-cancel:is(:hover,:focus-visible){background:#343943!important;border-color:#626d7b!important;color:#d0d6df!important}
+button.nova-save:is(:hover,:focus-visible){background:#293b53!important;border-color:#49617e!important;color:#c9dcf5!important}
+@property --nova-scroll-alpha{syntax:'<number>';inherits:true;initial-value:0}
+*{--nova-scroll-alpha:0;transition:--nova-scroll-alpha 380ms ease-out;scrollbar-width:thin;scrollbar-color:rgb(132 146 165 / var(--nova-scroll-alpha)) transparent}
+*.nova-scrolling{--nova-scroll-alpha:.85;transition:--nova-scroll-alpha 110ms ease-in}
+@supports selector(::-webkit-scrollbar){
+ *,dialog[open],dialog[open].nova-scrolling{scrollbar-width:auto;scrollbar-color:auto}
+ *::-webkit-scrollbar{width:3px;height:3px}
+ *::-webkit-scrollbar-thumb,*:hover::-webkit-scrollbar-thumb,dialog[open]::-webkit-scrollbar-thumb,dialog[open]:hover::-webkit-scrollbar-thumb,dialog[open].nova-scrolling::-webkit-scrollbar-thumb,.editor-popover::-webkit-scrollbar-thumb,.icon-grid::-webkit-scrollbar-thumb,.sort-menu::-webkit-scrollbar-thumb,dialog .editor-popover::-webkit-scrollbar-thumb,dialog .icon-grid::-webkit-scrollbar-thumb,dialog .nova-scrolling::-webkit-scrollbar-thumb{background:rgb(132 146 165 / var(--nova-scroll-alpha))!important;border:0;border-radius:10px}
+ *::-webkit-scrollbar-track,*::-webkit-scrollbar-track-piece{background:transparent!important}
+ dialog[open]::-webkit-scrollbar-track{margin-block:19px}
+ .editor-popover::-webkit-scrollbar-track,.sort-menu::-webkit-scrollbar-track{margin-block:10px}
+}
+/* Keep existing component animations: only add the fade to scroll surfaces. */
+.task{transition:max-height .35s,opacity .35s,padding .35s,border-width .35s}
+@media(prefers-reduced-motion:reduce){*.nova-scrolling,*{transition-duration:0s!important}}
+
+.tabs .storage-tab.fridge.active{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2246%22%20height%3D%2242%22%20viewBox%3D%220%200%2046%2042%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a1bda9%22%20stroke-width%3D%221%22%20opacity%3D%22.13%22%3E%3Cg%20transform%3D%22rotate%28-25%2020%2020%29%22%3E%3Cpath%20d%3D%22M4%2034Q-10%2010%2024%203Q36%2029%204%2034ZM4%2034L24%203M12%2023L5%2013M17%2015L26%2012%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;background-size:46px 42px}
+
+.tabs .storage-tab.freezer.active{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2246%22%20height%3D%2242%22%20viewBox%3D%220%200%2046%2042%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a9c3e6%22%20stroke-width%3D%221%22%20opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M4%2012L19%203L34%2011V30L19%2039L4%2030ZM4%2012L19%2021L34%2011M19%2021V39%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;background-size:46px 42px}
+
+.tabs .storage-tab.cabinet.active{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2246%22%20height%3D%2242%22%20viewBox%3D%220%200%2046%2042%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d4c2a2%22%20stroke-width%3D%221%22%20opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M-5%20-8Q12%202%2025%20-8T55%20-8%22%2F%3E%3Cpath%20d%3D%22M-5%20-1Q12%209%2025%20-1T55%20-1%22%2F%3E%3Cpath%20d%3D%22M-5%206Q12%2016%2025%206T55%206%22%2F%3E%3Cpath%20d%3D%22M-5%2013Q12%2023%2025%2013T55%2013%22%2F%3E%3Cpath%20d%3D%22M-5%2020Q12%2030%2025%2020T55%2020%22%2F%3E%3Cpath%20d%3D%22M-5%2027Q12%2037%2025%2027T55%2027%22%2F%3E%3Cpath%20d%3D%22M-5%2034Q12%2044%2025%2034T55%2034%22%2F%3E%3Cpath%20d%3D%22M-5%2041Q12%2051%2025%2041T55%2041%22%2F%3E%3Cpath%20d%3D%22M-5%2048Q12%2058%2025%2048T55%2048%22%2F%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2222%22%20rx%3D%229%22%20ry%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;background-size:46px 42px}
