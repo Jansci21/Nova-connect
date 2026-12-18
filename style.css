@@ -14,3 +14,40 @@ body{font-family:'Segoe UI',system-ui,sans-serif}.page-heading{margin:9px 0 20px
 .icon-dropdown{flex:0 0 auto;position:relative}.icon-trigger{padding:0!important;border:0!important;background:transparent!important}.icon-trigger:hover .tile{outline:1px solid #91b5e5}.icon-popover{width:240px;max-width:75vw;max-height:280px;gap:8px}.icon-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}.icon-grid button{display:grid;place-items:center;padding:5px;background:#2b313c}.icon-grid svg,.icon-tones svg,.class-custom-icon svg{width:16px;height:16px}.icon-tones{display:flex;gap:8px}.icon-tones button{width:26px;height:26px;border-radius:50%;padding:4px;display:grid;place-items:center}.ingredient-search-wrap{position:relative}.ingredient-suggestions{top:calc(100% - 8px);width:100%;z-index:30}.class-custom-icon{display:inline-flex;vertical-align:middle;margin-right:3px}
 /* v0.5.2: approved editor refinements */
 .soft-editor [hidden],.icon-grid button[hidden]{display:none!important}.time-fields>.row{background:#272d37;border-radius:9px;padding:4px;gap:3px}.time-fields .editor-select{background:transparent;padding:8px 2px}.time-fields .editor-dropdown:has([aria-label$="AM or PM"]){flex:1.3}.time-fields .editor-select[aria-label$="AM or PM"]{background:#293b53;color:#b9d0ed;border-radius:6px}.optional-toggle{display:flex;align-items:center;gap:9px;background:transparent;border:0;text-align:left;color:#a4b0c1;padding:9px 3px}.optional-toggle.optional-notes{background:#2b2837;color:#c2afcf;padding:11px;border-radius:9px}.optional-toggle svg,.input-symbol svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}.autocomplete-wrap{display:flex;align-items:center;min-width:0}.autocomplete-wrap input,.autocomplete-wrap textarea{flex:1;min-width:0;width:100%}.with-symbol{background:#272d37;border-radius:9px;gap:8px;padding:0 11px}.with-symbol input{background:transparent!important;padding:10px 0!important;border:0}.input-symbol{display:flex;align-items:center;color:#98a5b6}.autocomplete-popover{width:100%}.icon-popover{width:280px;max-width:calc(100vw - 70px);max-height:min(440px,65vh);padding:12px;gap:10px}.studio-preview{background:#1e222a;border-radius:9px;padding:10px;color:#a4b0c1}.studio-search{width:100%;min-width:0}.icon-grid{gap:6px;max-height:150px;overflow:auto}.icon-grid button{min-height:32px;padding:6px}.studio-colors{border-top:1px solid #414b5c;padding-top:10px;justify-content:space-between}.icon-tones{gap:6px}.studio-actions{border-top:1px solid #414b5c;padding-top:7px}.studio-actions button{padding:7px}.nova-confirm{margin:auto;width:min(355px,92vw);padding:20px;border-radius:19px;background:#1e222a}.nova-confirm h2{margin:0}.nova-confirm p{color:#a4b0c1;line-height:1.5}.confirm-icon{background:#412e30;color:#d1a19e;width:42px;height:42px}.confirm-footer{border-top:1px solid #303640;padding-top:12px}.confirm-footer .danger{background:#412e30;color:#e1b2af;border-color:#775052}.undo-toast{align-items:center}
+
+/* v0.5.3 Interaction Polish: no layout or data changes */
+:root{--focus-accent:#91b5e5;--scroll-thumb:#697586}
+*{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;scrollbar-width:auto;scrollbar-color:auto}
+input:not([type=radio]):not([type=checkbox]),textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
+*::-webkit-scrollbar{width:3px;height:3px}
+*::-webkit-scrollbar-button,*::-webkit-scrollbar-button:single-button,*::-webkit-scrollbar-button:double-button{display:none;width:0;height:0}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-track-piece,*::-webkit-scrollbar-corner{background:transparent;border:0}
+*::-webkit-scrollbar-thumb{background:transparent;border:0;border-radius:10px}
+*:hover::-webkit-scrollbar-thumb{background:var(--scroll-thumb)}
+.editor-popover::-webkit-scrollbar-thumb,.icon-grid::-webkit-scrollbar-thumb,.sort-menu::-webkit-scrollbar-thumb{background:var(--scroll-thumb)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:transparent transparent}*:hover,.editor-popover,.icon-grid,.sort-menu{scrollbar-color:var(--scroll-thumb) transparent}}
+button:focus,input:focus,textarea:focus,select:focus,[tabindex]:focus{outline:1px solid var(--focus-accent);outline-offset:0}
+button:focus:not(:focus-visible){outline:none}
+button:focus-visible,[tabindex]:focus-visible{outline:1px solid var(--focus-accent);outline-offset:0}
+.soft-editor .autocomplete-wrap:focus-within,.soft-editor .stepper:focus-within,.soft-editor .date-display:focus-within{outline:1px solid var(--focus-accent);outline-offset:0}
+.soft-editor .autocomplete-wrap input:focus,.soft-editor .autocomplete-wrap textarea:focus,.soft-editor .stepper input:focus,.soft-editor .date-trigger:focus{outline:none}
+.soft-editor .notes-panel:focus-within{outline:1px solid #c2afcf;outline-offset:0}
+.soft-editor .notes-panel textarea:focus{outline:none}
+.priority-options .prio.low,.priority-options .prio.fridge,.storage-tab.fridge{--focus-accent:#a1bda9}
+.priority-options .prio.normal,.priority-options .prio.freezer,.storage-tab.freezer{--focus-accent:#91b5e5}
+.priority-options .prio.high{--focus-accent:#d1a19e}
+.priority-options .prio.university{--focus-accent:#c2afcf}
+.priority-options .prio.cabinet,.storage-tab.cabinet{--focus-accent:#d4c2a2}
+.priority-options .prio:focus-within{outline:1px solid var(--focus-accent);outline-offset:0}
+.priority-options .prio input:focus{outline:none}
+.editor-popover,.icon-grid,.sort-menu{overflow-x:hidden;overflow-y:auto;min-width:0}
+.editor-popover button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.time-fields .editor-popover{width:max(100%,44px);min-width:44px;padding:4px;gap:2px}
+.time-fields .editor-popover button{text-align:center;padding:8px 2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.time-fields .editor-select{font-variant-numeric:tabular-nums}
+.time-fields>.row,.assignment-title,.autocomplete-wrap,.with-symbol,.optional-toggle,.editor-footer,.confirm-footer,.undo-toast,.studio-preview,.studio-colors,.studio-actions,.priority-options .prio,.stepper{align-items:center}
+.input-symbol,.optional-toggle svg,.undo-toast>svg{flex-shrink:0}
+.with-symbol input{line-height:19px;min-height:39px}
+.stepper input{text-align:center;font-variant-numeric:tabular-nums}
+.icon-grid button,.icon-tones button{align-items:center;justify-content:center}
+.icon-tones button:focus-visible{outline-color:currentColor}
