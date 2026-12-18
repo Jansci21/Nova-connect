@@ -79,3 +79,20 @@ dialog .nova-scrolling::-webkit-scrollbar-thumb, dialog.nova-scrolling::-webkit-
  dialog .editor-popover, dialog .icon-grid {scrollbar-color:transparent transparent;}
  dialog .editor-popover:hover, dialog .icon-grid:hover, dialog .nova-scrolling, dialog.nova-scrolling {scrollbar-color:var(--scroll-thumb) transparent;}
 }
+
+/* v0.5.6: shared rounded interaction surfaces and idle modal scrollbars. */
+:where(button,input,textarea,select,[tabindex],.tap,.task,.autocomplete-wrap){border-radius:9px}
+.row.line.task,.row.line.tap,.tap[tabindex]{border-radius:10px}
+.task:focus,.task:focus-visible,.tap[tabindex]:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--focus-accent)}
+.tabs button{border-radius:8px 8px 4px 4px}
+button[data-a="close"],button[data-a="dismissUndo"],button.studio-close.nova-close{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;padding:0;border:0;border-radius:50%;background:transparent;color:#aab7c9;outline:none;box-shadow:none}
+button[data-a="close"]:hover,button[data-a="dismissUndo"]:hover,button.studio-close.nova-close:hover{background:#343e4d;color:#e0ebfa}
+button[data-a="close"]:focus-visible,button[data-a="dismissUndo"]:focus-visible,button.studio-close.nova-close:focus-visible{background:#343e4d;box-shadow:inset 0 0 0 1px var(--focus-accent)}
+/* Clip the actual scroll surface to the dialog's rounded silhouette. */
+dialog[open]{overflow-x:hidden;overflow-y:auto;clip-path:inset(0 round 19px);scrollbar-gutter:stable;scrollbar-color:transparent transparent;scrollbar-width:thin}
+dialog.phone-editor[open]{clip-path:inset(0 round 20px 20px 0 0)}
+dialog[open]::-webkit-scrollbar-thumb,dialog[open]:hover::-webkit-scrollbar-thumb{background:transparent!important;border:0;border-radius:10px}
+dialog[open].nova-scrolling::-webkit-scrollbar-thumb{background:var(--scroll-thumb)!important}
+dialog[open].nova-scrolling{scrollbar-color:var(--scroll-thumb) transparent}
+/* Chromium: keep native scrolling, draw a narrow thumb only during activity. */
+@supports selector(::-webkit-scrollbar){dialog[open],dialog[open].nova-scrolling{scrollbar-width:auto;scrollbar-color:auto}dialog[open]::-webkit-scrollbar{width:3px}dialog[open]::-webkit-scrollbar-track{margin-block:19px;background:transparent}}
