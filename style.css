@@ -123,3 +123,22 @@ button.nova-save:is(:hover,:focus-visible){background:#293b53!important;border-c
 .tabs .storage-tab.freezer.active{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2246%22%20height%3D%2242%22%20viewBox%3D%220%200%2046%2042%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a9c3e6%22%20stroke-width%3D%221%22%20opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M4%2012L19%203L34%2011V30L19%2039L4%2030ZM4%2012L19%2021L34%2011M19%2021V39%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;background-size:46px 42px}
 
 .tabs .storage-tab.cabinet.active{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2246%22%20height%3D%2242%22%20viewBox%3D%220%200%2046%2042%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d4c2a2%22%20stroke-width%3D%221%22%20opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M-5%20-8Q12%202%2025%20-8T55%20-8%22%2F%3E%3Cpath%20d%3D%22M-5%20-1Q12%209%2025%20-1T55%20-1%22%2F%3E%3Cpath%20d%3D%22M-5%206Q12%2016%2025%206T55%206%22%2F%3E%3Cpath%20d%3D%22M-5%2013Q12%2023%2025%2013T55%2013%22%2F%3E%3Cpath%20d%3D%22M-5%2020Q12%2030%2025%2020T55%2020%22%2F%3E%3Cpath%20d%3D%22M-5%2027Q12%2037%2025%2027T55%2027%22%2F%3E%3Cpath%20d%3D%22M-5%2034Q12%2044%2025%2034T55%2034%22%2F%3E%3Cpath%20d%3D%22M-5%2041Q12%2051%2025%2041T55%2041%22%2F%3E%3Cpath%20d%3D%22M-5%2048Q12%2058%2025%2048T55%2048%22%2F%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2222%22%20rx%3D%229%22%20ry%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;background-size:46px 42px}
+
+/* v0.5.8: shared soft interaction surfaces. */
+.soft-editor .assignment-title > .autocomplete-wrap {transition:background-color .18s ease;}
+.soft-editor .assignment-title > .autocomplete-wrap:hover {background:#181c23;}
+.soft-editor .assignment-title > .autocomplete-wrap:focus-within {background:#272d37;border-color:transparent;outline:none;box-shadow:none;}
+.soft-editor .assignment-title > .autocomplete-wrap > :is(input,textarea):focus {outline:none;box-shadow:none;background:transparent;}
+/* Only keyboard focus receives a ring on task rows. */
+.row.line.task:focus {outline:none;box-shadow:none;}
+.row.line.task:focus-visible {outline:1px solid var(--focus-accent);outline-offset:1px;box-shadow:none;}
+.row.line.task,.line.tap,.setting-entry {background:#252b35;border:0;border-radius:11px;padding:11px;margin-bottom:10px;transition:background-color .18s ease;}
+.row.line.task:last-child,.line.tap:last-child,.setting-entry:last-child {margin-bottom:0;}
+.row.line.task:hover,.line.tap:hover,.setting-entry:hover {background:#1c2129;}
+.row.line.task {transition:background-color .18s,max-height .35s,opacity .35s,padding .35s,margin-bottom .35s,border-width .35s;}
+.row.line.task.vanish {max-height:0;opacity:0;padding:0;margin-bottom:0;border-width:0;}
+.row.tap:not(.line) {border-radius:10px;transition:background-color .18s;}
+.row.tap:not(.line):hover {background:#242a34;}
+button.circle.trash,button.circle[data-a^="delete:"] {color:#d1a19e;border:1px solid transparent;border-radius:50%;transition:background-color .18s,border-color .18s,color .18s;}
+button.circle.trash:hover,button.circle[data-a^="delete:"]:hover,button.circle.trash:focus-visible,button.circle[data-a^="delete:"]:focus-visible {background:#412e30;border-color:#916365;color:#d1a19e;outline:none;box-shadow:none;}
+@media(prefers-reduced-motion:reduce){.row.line.task,.line.tap,.setting-entry,.soft-editor .assignment-title > .autocomplete-wrap,button.circle.trash{transition-duration:0s!important}}
