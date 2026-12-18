@@ -71,3 +71,23 @@ function setupAutocomplete(dialog,t){let form=dialog.querySelector('form');form.
 
 // Prevent accidental native drag operations without blocking text editing.
 document.addEventListener('dragstart',event=>{event.preventDefault()});
+
+// v0.5.5: show scroll indicators during actual scrolling, including touch.
+const novaScrollTimers = new WeakMap();
+document.addEventListener('scroll', e => {
+  const el = e.target;
+  if (!(el instanceof Element) || !el.closest('dialog[open]')) return;
+  el.classList.add('nova-scrolling');
+  clearTimeout(novaScrollTimers.get(el));
+  novaScrollTimers.set(el, setTimeout(() => el.classList.remove('nova-scrolling'), 650));
+}, true);
+// Block backdrop wheel gestures while preserving scrolling within the top modal.
+document.addEventListener('wheel', e => {
+  const dialogs = document.querySelectorAll('dialog[open]');
+  if (!dialogs.length) return;
+  const top = dialogs[dialogs.length - 1];
+  if (!top.contains(e.target) || e.target === top && (() => {
+    const r = top.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  })()) e.preventDefault();
+}, {capture:true, passive:false});

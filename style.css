@@ -57,3 +57,25 @@ button:focus-visible,[tabindex]:focus-visible{outline:1px solid var(--focus-acce
 /* A shorter menu viewport reduces the proportional thumb length without
    breaking native scrollbar dragging or changing the option row sizes. */
 .time-fields .editor-popover{max-height:150px}
+
+/* v0.5.5: the focus ring belongs to the autocomplete wrapper, not its input. */
+.soft-editor .assignment-title > .autocomplete-wrap {
+  flex:1; min-width:0; border-radius:10px; padding:4px 8px;
+  border:1px solid transparent;
+}
+.soft-editor .assignment-title > .autocomplete-wrap:focus-within {
+  outline:none; border-color:var(--focus-accent);
+}
+.soft-editor .assignment-title > .autocomplete-wrap > :is(input,textarea) {
+  outline:none; border-radius:9px;
+}
+/* Modal scroll containment, including nested menus. */
+html:has(dialog[open]), body:has(dialog[open]) {overflow:hidden; overscroll-behavior:none;}
+dialog[open], dialog .editor-popover, dialog .icon-grid {overscroll-behavior:contain;}
+dialog .editor-popover::-webkit-scrollbar-thumb, dialog .icon-grid::-webkit-scrollbar-thumb {background:transparent;}
+dialog .editor-popover:hover::-webkit-scrollbar-thumb, dialog .icon-grid:hover::-webkit-scrollbar-thumb,
+dialog .nova-scrolling::-webkit-scrollbar-thumb, dialog.nova-scrolling::-webkit-scrollbar-thumb {background:var(--scroll-thumb);}
+@supports not selector(::-webkit-scrollbar) {
+ dialog .editor-popover, dialog .icon-grid {scrollbar-color:transparent transparent;}
+ dialog .editor-popover:hover, dialog .icon-grid:hover, dialog .nova-scrolling, dialog.nova-scrolling {scrollbar-color:var(--scroll-thumb) transparent;}
+}
